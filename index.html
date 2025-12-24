@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Nhóm Facebook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        h1 {
+            background: #1877f2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 24px;
+        }
+        
+        .search-box {
+            padding: 20px;
+            border-bottom: 1px solid #e4e6eb;
+        }
+        
+        #searchInput {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+        
+        #searchInput:focus {
+            border-color: #1877f2;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        thead {
+            background: #f7f8fa;
+            position: sticky;
+            top: 0;
+        }
+        
+        th {
+            padding: 15px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: #050505;
+            border-bottom: 2px solid #e4e6eb;
+        }
+        
+        th:first-child {
+            width: 50px;
+        }
+        
+        th:last-child {
+            width: 120px;
+            text-align: center;
+        }
+        
+        tbody tr {
+            border-bottom: 1px solid #e4e6eb;
+            transition: background 0.2s;
+        }
+        
+        tbody tr:hover {
+            background: #f7f8fa;
+        }
+        
+        td {
+            padding: 15px 20px;
+        }
+        
+        td:first-child {
+            color: #65676b;
+            font-weight: 500;
+        }
+        
+        td:last-child {
+            text-align: center;
+        }
+        
+        a {
+            color: #1877f2;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-link {
+            background: #1877f2;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        
+        .btn-link:hover {
+            background: #166fe5;
+            text-decoration: none;
+        }
+        
+        .stats {
+            padding: 15px 20px;
+            background: #f7f8fa;
+            text-align: center;
+            color: #65676b;
+            font-size: 14px;
+        }
+        
+        .no-results {
+            padding: 40px 20px;
+            text-align: center;
+            color: #65676b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📋 Danh Sách Nhóm Facebook</h1>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm nhóm...">
+        </div>
+        
+        <div class="stats">
+            Tổng số: <strong id="totalCount">226</strong> nhóm | 
+            Hiển thị: <strong id="displayCount">226</strong> nhóm
+        </div>
+        
+        <table id="groupsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Tên Nhóm</th>
+                    <th>Link</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr>
+                    <td>1</td>
+                    <td>CHUYÊN GIA CÔNG NHÃN RIÊNG THUỐC BVTV VÀ PHÂN BÓN</td>
+                    <td><a href="https://www.facebook.com/groups/374717197834318/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>CHỢ SUNG MỸ</td>
+                    <td><a href="https://www.facebook.com/groups/295031042602192/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>CHỢ SỈ NÔNG NGHIỆP TOÀN QUỐC</td>
+                    <td><a href="https://www.facebook.com/groups/5375647732533902/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>CHỢ VẬT TƯ NÔNG NGHIỆP</td>
+                    <td><a href="https://www.facebook.com/groups/6151363128248378/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>CLB Hợp tác xã Nông nghiệp Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/clbhoptacxa/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Chia Sẻ Học Hỏi Kinh Nghiệm Trồng Lúa</td>
+                    <td><a href="https://www.facebook.com/groups/556171748992633/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Chia Sẻ Kinh Nghiệm Làm Nông Nghiệp</td>
+                    <td><a href="https://www.facebook.com/groups/342777446522719/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Chợ buôn vật tư nông nghiệp</td>
+                    <td><a href="https://www.facebook.com/groups/273948367454147/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Chợ phân bón và thuốc bvtv</td>
+                    <td><a href="https://www.facebook.com/groups/647954725793541/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Cty Thuốc BVTV Bông Sen Vàng</td>
+                    <td><a href="https://www.facebook.com/groups/1196762717860813/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Cộng Đồng Nồi Cơm Điện – Nồi Cơm Cao Tần Lòng Gốm</td>
+                    <td><a href="https://www.facebook.com/groups/congdongnoicomdiennoicomcaotanlonggom/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>DIỄN ĐÀN BÓNG ĐÁ PHỦI</td>
+                    <td><a href="https://www.facebook.com/groups/718460683678051/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>DIỄN ĐÀN CHUYỆN LÀM NÔNG</td>
+                    <td><a href="https://www.facebook.com/groups/DanNongKhoiNghiep/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>DƯA LƯỚI NHÀ TRỒNG ( Yêu Vườn-Mê Dưa )</td>
+                    <td><a href="https://www.facebook.com/groups/2855461168069372/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td>Group Thuốc BVTV-Phân Bón Vùng Nam Sông Hậu</td>
+                    <td><a href="https://www.facebook.com/groups/622070298343528/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Group sale phân bón thuốc BVTV kv Bảo Lộc</td>
+                    <td><a href="https://www.facebook.com/groups/417614651752512/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td>HIỆP HỘI NÔNG DÂN 5.0</td>
+                    <td><a href="https://www.facebook.com/groups/941763420389808/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td>HIỆP HỘI NÔNG DÂN VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/328452781894293/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>19</td>
+                    <td>Hiệp Hội Phân Bón Miền Nam</td>
+                    <td><a href="https://www.facebook.com/groups/784520804985842/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td>Hiệp Hội Sản Xuất , Kinh Doanh  : Thuốc BVTV( Bảo Vệ Thực Vật ) & Phân Bón</td>
+                    <td><a href="https://www.facebook.com/groups/1564326047115551/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td>HỘI CHĂN NUÔI GIA CẦM VIỆT NAM !!</td>
+                    <td><a href="https://www.facebook.com/groups/hoinongdanchannuoivietnam/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td>HỘI KINH DOANH PHÂN BÓN - THUỐC BVTV -  TOÀN QUỐC</td>
+                    <td><a href="https://www.facebook.com/groups/412555264059577/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>23</td>
+                    <td>HỘI KINH DOANH PHÂN BÓN VÀ THUỐC BVTV MIỀN TÂY</td>
+                    <td><a href="https://www.facebook.com/groups/2075015229459720/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>24</td>
+                    <td>HỘI KINH DOANH SẢN XUẤT - PHÂN PHỐI PHÂN BÓN THUỐC BVTV VN</td>
+                    <td><a href="https://www.facebook.com/groups/765447897227399/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td>HỘI KINH DOANH THUỐC BVTV & PHÂN BÓN MIỀN BẮC</td>
+                    <td><a href="https://www.facebook.com/groups/4082071195181751/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>26</td>
+                    <td>HỘI KINH DOANH VẬT TƯ NÔNG NGHIỆP</td>
+                    <td><a href="https://www.facebook.com/groups/209517800001012/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>27</td>
+                    <td>HỘI LÀM VƯỜN SÂN THƯỢNG</td>
+                    <td><a href="https://www.facebook.com/groups/thichtrongrausanthuong/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>28</td>
+                    <td>HỘI MUA BÁN PHÂN BÓN - THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/phanbonthuocbvtv/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>29</td>
+                    <td>HỘI MUA BÁN PHÂN BÓN,THUỐC BVTV ĐỒNG THÁP</td>
+                    <td><a href="https://www.facebook.com/groups/430765498040157/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>30</td>
+                    <td>HỘI MUA BÁN TIÊU</td>
+                    <td><a href="https://www.facebook.com/groups/480404568800782/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>31</td>
+                    <td>HỘI MUA BÁN VẬT TƯ NÔNG NGHIỆP, NÔNG SẢN VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/hoimuabanvattunongnghiepvietnam/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>32</td>
+                    <td>HỘI NGHIỆN TRỒNG RAU SẠCH TẠI NHÀ</td>
+                    <td><a href="https://www.facebook.com/groups/545111266461566/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>33</td>
+                    <td>HỘI NHỮNG NGƯỜI MUA BÁN PHÂN BÓN, THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/muabanphanbonthuocbvtv/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>34</td>
+                    <td>HỘI NÔNG DÂN</td>
+                    <td><a href="https://www.facebook.com/groups/149076635818611/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>35</td>
+                    <td>HỘI NÔNG DÂN</td>
+                    <td><a href="https://www.facebook.com/groups/321198965121753/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>36</td>
+                    <td>HỘI NÔNG DÂN - Khu Vực Lâm Đồng</td>
+                    <td><a href="https://www.facebook.com/groups/1218778354918924/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>37</td>
+                    <td>HỘI NÔNG DÂN - Trao Đổi Kinh Nghiệm Chăn Nuôi & Trồng Trọt</td>
+                    <td><a href="https://www.facebook.com/groups/444452539799109/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>38</td>
+                    <td>HỘI NÔNG DÂN CHIA SẺ KINH NGHIỆM TRỒNG LÚA</td>
+                    <td><a href="https://www.facebook.com/groups/1697113303985575/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>39</td>
+                    <td>HỘI NÔNG DÂN CHIA SẼ KINH NGHIỆM TRỒNG LÚA</td>
+                    <td><a href="https://www.facebook.com/groups/950247712747170/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>40</td>
+                    <td>HỘI NÔNG DÂN CÀ PHÊ & HỒ TIÊU  VIỆT NAM 4.0</td>
+                    <td><a href="https://www.facebook.com/groups/519691925950274/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>41</td>
+                    <td>HỘI NÔNG DÂN KHU VỰC ĐỒNG BẰNG SÔNG CỬU LONG</td>
+                    <td><a href="https://www.facebook.com/groups/3746701055378845/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>42</td>
+                    <td>HỘI NÔNG DÂN MIỀN TÂY NAM BỘ</td>
+                    <td><a href="https://www.facebook.com/groups/493750168692067/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>43</td>
+                    <td>HỘI NÔNG DÂN NGHỆ AN</td>
+                    <td><a href="https://www.facebook.com/groups/465513950277102/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>44</td>
+                    <td>HỘI NÔNG DÂN SẦU RIÊNG KRÔNG PẮK - ĐĂK LĂK</td>
+                    <td><a href="https://www.facebook.com/groups/285031115441334/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>45</td>
+                    <td>HỘI NÔNG DÂN SẦU RIÊNG TOÀN QUỐC</td>
+                    <td><a href="https://www.facebook.com/groups/1408902792898453/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>46</td>
+                    <td>HỘI NÔNG DÂN TRỒNG BƯỞI DA XANH, CAM, QUÝT</td>
+                    <td><a href="https://www.facebook.com/groups/580687039278666/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>47</td>
+                    <td>HỘI NÔNG DÂN TRỒNG CAM SÀNH VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/775645923623409/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>48</td>
+                    <td>HỘI NÔNG DÂN TRỒNG CÀ PHÊ</td>
+                    <td><a href="https://www.facebook.com/groups/1716349372160083/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>49</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA</td>
+                    <td><a href="https://www.facebook.com/groups/899737674092912/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>50</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA  SINH HỌC 🌾</td>
+                    <td><a href="https://www.facebook.com/groups/reviewlua/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>51</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA GIỎI</td>
+                    <td><a href="https://www.facebook.com/groups/3223290277909851/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>52</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA GẠO 🌾MIỀN TÂY</td>
+                    <td><a href="https://www.facebook.com/groups/619335295912161/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>53</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA MIỀN TÂY</td>
+                    <td><a href="https://www.facebook.com/groups/473461098502692/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>54</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA MIỀN TÂY</td>
+                    <td><a href="https://www.facebook.com/groups/phanconluoi/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>55</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA MIỀN TÂY ✅</td>
+                    <td><a href="https://www.facebook.com/groups/1577156076374562/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>56</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA NẾP GIỎI VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/1701841926842665/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>57</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA SÓC TRĂNG</td>
+                    <td><a href="https://www.facebook.com/groups/563286418730144/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>58</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA TÂN HIỆP KIÊN GIANG</td>
+                    <td><a href="https://www.facebook.com/groups/2271582962978270/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>59</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/4976558832403527/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>60</td>
+                    <td>HỘI NÔNG DÂN TRỒNG LÚA ĐẠT NĂNG SUẤT</td>
+                    <td><a href="https://www.facebook.com/groups/247804548111547/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>61</td>
+                    <td>HỘI NÔNG DÂN TRỒNG MÍT RUỘT ĐỎ, MÍT THÁI</td>
+                    <td><a href="https://www.facebook.com/groups/5364876866910875/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>62</td>
+                    <td>HỘI NÔNG DÂN VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/183086402466440/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>63</td>
+                    <td>HỘI NÔNG DÂN VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/515133016434881/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>64</td>
+                    <td>HỘI NÔNG DÂN VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/936084670894623/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>65</td>
+                    <td>HỘI NÔNG DÂN VIỆT NAM 4.0</td>
+                    <td><a href="https://www.facebook.com/groups/3068924566535153/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>66</td>
+                    <td>HỘI NÔNG DÂN VIỆT NAM 5.0</td>
+                    <td><a href="https://www.facebook.com/groups/1357702581431862/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>67</td>
+                    <td>HỘI NÔNG DÂN VÀ THUỐC BẢO VỆ THỰC VẬT</td>
+                    <td><a href="https://www.facebook.com/groups/532138927436433/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>68</td>
+                    <td>HỘI PHÂN BÓN & THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/1916062321919748/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>69</td>
+                    <td>HỘI PHÂN BÓN & THUỐC BVTV VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/191155825817547/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>70</td>
+                    <td>HỘI PHÂN BÓN - THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/814454772002025/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>71</td>
+                    <td>HỘI PHÂN BÓN LÁ - THUỐC BVTV _ CHẤT LƯỢNG CAO</td>
+                    <td><a href="https://www.facebook.com/groups/633453420538236/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>72</td>
+                    <td>HỘI PHÂN BÓN THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/1916914298591539/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>73</td>
+                    <td>HỘI PHÂN BÓN THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/441771363914460/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>74</td>
+                    <td>HỘI PHÂN BÓN THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/3206174716320151/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>75</td>
+                    <td>HỘI PHÂN BÓN THUỐC BVTV MIỀN NAM</td>
+                    <td><a href="https://www.facebook.com/groups/1001106620241663/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>76</td>
+                    <td>HỘI PHÂN BÓN THUỐC BVTV MIỀN TÂY</td>
+                    <td><a href="https://www.facebook.com/groups/503988227029265/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>77</td>
+                    <td>HỘI PHÂN BÓN VÀ THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/4146154635396219/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>78</td>
+                    <td>HỘI PHÂN BÓN VÀ THUỐC BVTV PHÍA NAM</td>
+                    <td><a href="https://www.facebook.com/groups/3868569226553123/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>79</td>
+                    <td>HỘI PHÂN BÓN VÀ THUỐC BẢO VỆ THỰC VẬT®</td>
+                    <td><a href="https://www.facebook.com/groups/nongdancaytrong/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>80</td>
+                    <td>HỘI TRỒNG CÂY SÂN THƯỢNG VIỆT NAM ✅</td>
+                    <td><a href="https://www.facebook.com/groups/899530537313619/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>81</td>
+                    <td>HỘI TRỒNG LÚA MIỀN TÂY.</td>
+                    <td><a href="https://www.facebook.com/groups/986474122355139/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>82</td>
+                    <td>HỘI TRỒNG LÚA VIỆT NAM</td>
+                    <td><a href="https://www.facebook.com/groups/314997659293368/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>83</td>
+                    <td>HỘI ĐẠI LÝ PHÂN BÓN THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/1593543254288095/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>84</td>
+                    <td>HỘI ĐẠI LÝ THUỐC BVTV CHUYÊN SẦU RIÊNG</td>
+                    <td><a href="https://www.facebook.com/groups/1088421175323976/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>85</td>
+                    <td>Hội  Nông Dân Miền Bắc</td>
+                    <td><a href="https://www.facebook.com/groups/1920491371299038/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>86</td>
+                    <td>Hội  Thuốc BVTV Toàn Quốc ®</td>
+                    <td><a href="https://www.facebook.com/groups/904237840686793/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>87</td>
+                    <td>Hội BVTV & Phân Bón Tỉnh Lâm Đồng</td>
+                    <td><a href="https://www.facebook.com/groups/244893142387279/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>88</td>
+                    <td>Hội Cây Nho Ninh Thuận - Chia Sẻ Cách Trồng Cây Nho</td>
+                    <td><a href="https://www.facebook.com/groups/2600558126926571/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>89</td>
+                    <td>Hội Kinh Doanh Phân Bón Thuốc BVTV Lâm Đồng</td>
+                    <td><a href="https://www.facebook.com/groups/kinhdoanhmuabanphanbonthuocbaovethucvatlamdong/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>90</td>
+                    <td>Hội Kinh Doanh Phân Bón Và Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/2296804353902880/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>91</td>
+                    <td>Hội Kinh Doanh Phân Bón Và Thuốc BVTV Bình Thuận</td>
+                    <td><a href="https://www.facebook.com/groups/186209383131971/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>92</td>
+                    <td>Hội Kinh Doanh Phân Bón và Thuốc Bảo Vệ Thực Vật</td>
+                    <td><a href="https://www.facebook.com/groups/1348106228534122/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>93</td>
+                    <td>Hội Kinh Doanh Thuốc Bảo Vệ Thực Vật Và Phân Bón Miền Bắc</td>
+                    <td><a href="https://www.facebook.com/groups/151878113474886/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>94</td>
+                    <td>Hội Mua Bán Phân Bón Thuốc BVTV Giá Rẻ</td>
+                    <td><a href="https://www.facebook.com/groups/213280410365481/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>95</td>
+                    <td>Hội Mua Bán Phân Bón và Thuốc BVTT</td>
+                    <td><a href="https://www.facebook.com/groups/277529356933535/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>96</td>
+                    <td>Hội NPP, ĐL Phân bón và thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/858973481429068/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>97</td>
+                    <td>Hội Nông Dân Khởi Nghiệp</td>
+                    <td><a href="https://www.facebook.com/groups/hoinongdankhoinghiep/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>98</td>
+                    <td>Hội Nông Dân Phân Bón Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/703449460546309/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>99</td>
+                    <td>Hội Nông Dân Trồng Bắp Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1218712152568051/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>100</td>
+                    <td>Hội Nông Dân Trồng Chanh Dây Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/952495843398322/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>101</td>
+                    <td>Hội Nông Dân Trồng Cà Chua Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/3680213992231085/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>102</td>
+                    <td>Hội Nông Dân Trồng Cà Phê Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/2397475460644465/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>103</td>
+                    <td>Hội Nông Dân Trồng Cây Bơ Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1652475555311536/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>104</td>
+                    <td>Hội Nông Dân Trồng Cây Bưởi Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1256006858996275/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>105</td>
+                    <td>Hội Nông Dân Trồng Cây Cam  Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/967541011851378/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>106</td>
+                    <td>Hội Nông Dân Trồng Cây Cao Su Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/619391400518045/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>107</td>
+                    <td>Hội Nông Dân Trồng Cây Câu Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1740434566779756/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>108</td>
+                    <td>Hội Nông Dân Trồng Cây Dừa Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1279077669885870/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>109</td>
+                    <td>Hội Nông Dân Trồng Cây Khóm, Thơm , Dứa Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/9106800912685042/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>110</td>
+                    <td>Hội Nông Dân Trồng Cây Mía Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1704411580340665/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>111</td>
+                    <td>Hội Nông Dân Trồng Cây Mắc Ca Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/849884005081819/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>112</td>
+                    <td>Hội Nông Dân Trồng Cây Nho Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1619976018876230/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>113</td>
+                    <td>Hội Nông Dân Trồng Cây Tiêu Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/928746869174651/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>114</td>
+                    <td>Hội Nông Dân Trồng Cây Ớt Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1067584558393595/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>115</td>
+                    <td>Hội Nông Dân Trồng Dưa Hấu Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/8779198012147628/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>116</td>
+                    <td>Hội Nông Dân Trồng Hoa Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/876394794271958/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>117</td>
+                    <td>Hội Nông Dân Trồng Lúa Giỏi Tây Nam Bộ.</td>
+                    <td><a href="https://www.facebook.com/groups/339413811221963/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>118</td>
+                    <td>Hội Nông Dân Trồng Lúa Giỏi Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/hoinongdangioivietnam/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>119</td>
+                    <td>Hội Nông Dân Trồng Lúa Gạo An Giang</td>
+                    <td><a href="https://www.facebook.com/groups/529449618129778/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>120</td>
+                    <td>Hội Nông Dân Trồng Lúa Miền Tây Nam Bộ</td>
+                    <td><a href="https://www.facebook.com/groups/378172760675521/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>121</td>
+                    <td>Hội Nông Dân Trồng Lúa Nước</td>
+                    <td><a href="https://www.facebook.com/groups/541089310715690/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>122</td>
+                    <td>Hội Nông Dân Trồng Lúa Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1596436451077244/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>123</td>
+                    <td>Hội Nông Dân Trồng Lúa Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/1498406900578275/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>124</td>
+                    <td>Hội Nông Dân Trồng Mít Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/567150829142302/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>125</td>
+                    <td>Hội Nông Dân Trồng Nhãn Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/1095344934818242/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>126</td>
+                    <td>Hội Nông Dân Trồng Sầu Riêng Cùng Nhau Giúp Đỡ Đi Lên</td>
+                    <td><a href="https://www.facebook.com/groups/593754375329751/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>127</td>
+                    <td>Hội Nông Dân Trồng Sầu Riêng Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/585725630577972/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>128</td>
+                    <td>Hội Nông Dân Trồng Sầu Riêng Tỉnh Lâm Đồng</td>
+                    <td><a href="https://www.facebook.com/groups/saurieng49/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>129</td>
+                    <td>Hội Nông Dân Trồng Thanh Long Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/592684446753184/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>130</td>
+                    <td>Hội Nông Dân Trồng Xoài Trúng Mùa - Chia Sẽ Kỹ Thuật</td>
+                    <td><a href="https://www.facebook.com/groups/8802088469858759/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>131</td>
+                    <td>Hội Nông Dân Trồng Điều Bình Phước</td>
+                    <td><a href="https://www.facebook.com/groups/526276451720587/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>132</td>
+                    <td>Hội Nông Dân Trồng Ớt Viêt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/571867024567177/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>133</td>
+                    <td>Hội Nông Dân Tây Nguyên</td>
+                    <td><a href="https://www.facebook.com/groups/953970144953086/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>134</td>
+                    <td>Hội Nông Dân Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/574257426778726/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>135</td>
+                    <td>Hội Nông Dân Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/hoinongdanvietnamgroups/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>136</td>
+                    <td>Hội Nông Dân Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/767545197564462/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>137</td>
+                    <td>Hội Nông Dân 🇻🇳</td>
+                    <td><a href="https://www.facebook.com/groups/1939949462982574/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>138</td>
+                    <td>Hội Nông Nghiệp Nông Dân - Các Tỉnh Tây Nguyên</td>
+                    <td><a href="https://www.facebook.com/groups/227683327904568/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>139</td>
+                    <td>Hội Nông Nghiệp Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/263724744708506/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>140</td>
+                    <td>Hội Nông dân Dak Nông</td>
+                    <td><a href="https://www.facebook.com/groups/583887318658704/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>141</td>
+                    <td>Hội Nông dân trồng lúa giỏi</td>
+                    <td><a href="https://www.facebook.com/groups/302322397499659/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>142</td>
+                    <td>Hội Phân Bón - Thuốc BVTV Thanh Long Miền Tây</td>
+                    <td><a href="https://www.facebook.com/groups/1235469026789481/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>143</td>
+                    <td>Hội Phân Bón Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/hoiphanbonthuocbvtv/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>144</td>
+                    <td>Hội Phân Bón Thuốc BVTV Tây Nguyên</td>
+                    <td><a href="https://www.facebook.com/groups/759575952049597/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>145</td>
+                    <td>Hội Phân Phối Thuốc BVTV Toàn Quốc</td>
+                    <td><a href="https://www.facebook.com/groups/593357365786750/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>146</td>
+                    <td>Hội Phân bón và Thuốc BVTV Miền Nam</td>
+                    <td><a href="https://www.facebook.com/groups/777682893278491/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>147</td>
+                    <td>Hội Sản Xuất - Kinh Doanh Phân Bón và Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/hoi.sxkd.pb.tbvtv/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>148</td>
+                    <td>Hội Sỉ, Lẻ Phân bón& Thuốc BVTV Toàn quốc</td>
+                    <td><a href="https://www.facebook.com/groups/307480474780815/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>149</td>
+                    <td>Hội Thuốc BVTV Trung Quốc</td>
+                    <td><a href="https://www.facebook.com/groups/766817013817213/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>150</td>
+                    <td>Hội Thuốc Trừ Cỏ Thuốc Trừ Sâu Deco Acpat</td>
+                    <td><a href="https://www.facebook.com/groups/735294021116487/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>151</td>
+                    <td>Hội Trồng Cây Dâu Tây</td>
+                    <td><a href="https://www.facebook.com/groups/hoitrongcaydautay.vn/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>152</td>
+                    <td>Hội Trồng Nho Việt Nam - Kỹ Thuật Và Chăm Sóc</td>
+                    <td><a href="https://www.facebook.com/groups/hoitrongnhovietnam/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>153</td>
+                    <td>Hội chia sẽ kinh nghiệm trồng hoa lan</td>
+                    <td><a href="https://www.facebook.com/groups/groups01225566889999/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>154</td>
+                    <td>Hội kinh doanh Thuốc Bảo Vệ Thực Vật, Phân Bón và Giống cây trồng</td>
+                    <td><a href="https://www.facebook.com/groups/421354211633868/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>155</td>
+                    <td>Hội mua bán Phân bón Thuốc BVTV Miền Tây</td>
+                    <td><a href="https://www.facebook.com/groups/412177545876454/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>156</td>
+                    <td>Hội nông dân Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/213025939780966/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>157</td>
+                    <td>Hội nông dân Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/hndvn/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>158</td>
+                    <td>Hội nông dân cà phê - Hồ tiêu</td>
+                    <td><a href="https://www.facebook.com/groups/chyensilecaphehotieu/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>159</td>
+                    <td>Hội nông dân miền bắc</td>
+                    <td><a href="https://www.facebook.com/groups/142603556372231/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>160</td>
+                    <td>Hội nông dân sầu  riêng việt nam</td>
+                    <td><a href="https://www.facebook.com/groups/4003667546343238/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>161</td>
+                    <td>Hội nông dân trồng lúa Kiên Giang</td>
+                    <td><a href="https://www.facebook.com/groups/828455078939140/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>162</td>
+                    <td>Hội nông dân trồng lúa giỏi</td>
+                    <td><a href="https://www.facebook.com/groups/203698221969066/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>163</td>
+                    <td>Hội nông dân trồng mít Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/591659531241425/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>164</td>
+                    <td>Hội nông nghiệp - nông dân tinh Long An</td>
+                    <td><a href="https://www.facebook.com/groups/6371325199625559/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>165</td>
+                    <td>Hội nông nghiệp sạch hữu cơ Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/506153663227498/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>166</td>
+                    <td>Hội phân bón thuốc bvtv miền Tây</td>
+                    <td><a href="https://www.facebook.com/groups/2499350856954942/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>167</td>
+                    <td>Hội phân bón thuốc bảo vệ thực vật</td>
+                    <td><a href="https://www.facebook.com/groups/2440558212774627/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>168</td>
+                    <td>Hội sale phân bón và thuốc bvtv miền nam</td>
+                    <td><a href="https://www.facebook.com/groups/1249276091905928/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>169</td>
+                    <td>Hội sầu riêng miền nam & tây nguyên</td>
+                    <td><a href="https://www.facebook.com/groups/913067807213161/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>170</td>
+                    <td>Hội thích trồng nho</td>
+                    <td><a href="https://www.facebook.com/groups/293464618171761/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>171</td>
+                    <td>Hội trồng nho miền bắc</td>
+                    <td><a href="https://www.facebook.com/groups/5248001551985316/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>172</td>
+                    <td>Hội Đại Lý Cấp 1 - Thuốc BVTV và Phân Bón Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/dailycap1.bvtv/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>173</td>
+                    <td>Hội Đại Lý Phân Bón -  Thuốc BVTV Toàn Quốc</td>
+                    <td><a href="https://www.facebook.com/groups/391790998539375/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>174</td>
+                    <td>Hội Đại Lý Phân Bốn - Thuốc BVTV Toàn Quốc</td>
+                    <td><a href="https://www.facebook.com/groups/699302031430622/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>175</td>
+                    <td>Hội Đại Lý Thuốc Bvtv Toàn Quốc</td>
+                    <td><a href="https://www.facebook.com/groups/1824460537907896/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>176</td>
+                    <td>Hội Đại Lý Vật Tư Nông Nghiệp Toàn Quốc</td>
+                    <td><a href="https://www.facebook.com/groups/1012081613294471/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>177</td>
+                    <td>Hội Đại lý thuốc bvtv phân bón VN</td>
+                    <td><a href="https://www.facebook.com/groups/927094010647780/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>178</td>
+                    <td>Hội đại lý bán thuốc BVTV Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/386665109077191/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>179</td>
+                    <td>Hội đại lý phân bón thuốc BVTV miền Bắc</td>
+                    <td><a href="https://www.facebook.com/groups/203114212001180/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>180</td>
+                    <td>KINH NGHIỆM TỪ NÔNG DÂN ( phúc Trần)</td>
+                    <td><a href="https://www.facebook.com/groups/219010476364999/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>181</td>
+                    <td>Kinh Doanh -Phân Bón - Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/976624859148433/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>182</td>
+                    <td>Kinh Doanh Phân Bón Và Thuốc BVTV Lâm Đồng</td>
+                    <td><a href="https://www.facebook.com/groups/kinhdoanhphanbonvathuocbvtvtaikhuvuctaynguyen/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>183</td>
+                    <td>Kinh doanh sỉ phân bón thuốc bvtv</td>
+                    <td><a href="https://www.facebook.com/groups/4123413011011879/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>184</td>
+                    <td>KỸ THUẬT CHĂM SÓC,PHÂN THUỐC SẦU RIÊNG CÀ PHÊ TÂY NGUYÊN</td>
+                    <td><a href="https://www.facebook.com/groups/509707321269563/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>185</td>
+                    <td>Kỹ thuật chăm sóc  Cà phê Hồ Tiêu cao sản</td>
+                    <td><a href="https://www.facebook.com/groups/1356990131168748/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>186</td>
+                    <td>M&A | MUA BÁN DỰ ÁN BẤT ĐỘNG SẢN, KHU CÔNG NGHIỆP & TÒA NHÀ</td>
+                    <td><a href="https://www.facebook.com/groups/152692778620733/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>187</td>
+                    <td>M&A | Mua Bán Dự Án Việt Nam</td>
+                    <td><a href="https://www.facebook.com/groups/474000049632146/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>188</td>
+                    <td>Nhóm thuốc bvtv</td>
+                    <td><a href="https://www.facebook.com/groups/665285038512559/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>189</td>
+                    <td>NÔNG DÂN 2025</td>
+                    <td><a href="https://www.facebook.com/groups/657930091860506/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>190</td>
+                    <td>NÔNG DÂN TRỒNG LÚA GẠO</td>
+                    <td><a href="https://www.facebook.com/groups/1005223646895894/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>191</td>
+                    <td>NÔNG DÂN TRỒNG LÚA MIỀN TÂY</td>
+                    <td><a href="https://www.facebook.com/groups/492227408953011/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>192</td>
+                    <td>NÔNG DÂN TRỒNG LÚA MIỀN TÂY NAM BỘ</td>
+                    <td><a href="https://www.facebook.com/groups/514681032390891/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>193</td>
+                    <td>NÔNG NGHIỆP SẠCH VÀ SỨC KHỎE CỘNG ĐỒNG</td>
+                    <td><a href="https://www.facebook.com/groups/1251601604960202/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>194</td>
+                    <td>Nông Dân Trồng Lúa Giao lưu Chia Sẻ Kinh Nghiệm</td>
+                    <td><a href="https://www.facebook.com/groups/hoinongdantronglua/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>195</td>
+                    <td>Nông dân trồng Lúa 5.0</td>
+                    <td><a href="https://www.facebook.com/groups/352916441801201/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>196</td>
+                    <td>Nông nghiệp công nghệ cao</td>
+                    <td><a href="https://www.facebook.com/groups/nncnc/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>197</td>
+                    <td>PHÂN BÓN & THUỐC BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/1554919928158181/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>198</td>
+                    <td>Phân bón & thuốc BVTV Tây Nguyên</td>
+                    <td><a href="https://www.facebook.com/groups/593780897465926/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>199</td>
+                    <td>Sale phân bón - thuốc bvtv bốn phương</td>
+                    <td><a href="https://www.facebook.com/groups/241903249776720/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>200</td>
+                    <td>Siêu Thị Phân Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/1608178986090751/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>201</td>
+                    <td>Sưu tầm Figs - Fruits - Flowers quý hiếm</td>
+                    <td><a href="https://www.facebook.com/groups/1039698997662921/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>202</td>
+                    <td>THUỐC BVTV và PHÂN BÓN MIỀN NAM</td>
+                    <td><a href="https://www.facebook.com/groups/357584906222694/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>203</td>
+                    <td>TUYỂN DỤNG NGÀNH BVTV - Plant protection</td>
+                    <td><a href="https://www.facebook.com/groups/2520229451400232/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>204</td>
+                    <td>Thuốc BVTV Chuyên Dùng Sầu Riêng</td>
+                    <td><a href="https://www.facebook.com/groups/901956943784635/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>205</td>
+                    <td>Thông Tin Phân Bón và Thuốc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/2260661487407906/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>206</td>
+                    <td>Thị trường Phân bón và Bảo vệ thực vật</td>
+                    <td><a href="https://www.facebook.com/groups/771747852957687/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>207</td>
+                    <td>Trồng rau hữu cơ trên sân thượng</td>
+                    <td><a href="https://www.facebook.com/groups/716453453752690/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>208</td>
+                    <td>Tuyển Dụng Sale - Kỹ Thuật - Quảng lý Ngành Nông Nghiệp</td>
+                    <td><a href="https://www.facebook.com/groups/1265613867780370/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>209</td>
+                    <td>Tuyển Dụng Đức Hòa 3, Mỹ Hạnh</td>
+                    <td><a href="https://www.facebook.com/groups/569961252103093/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>210</td>
+                    <td>Tìm việc làm tiếng Anh (English jobs)</td>
+                    <td><a href="https://www.facebook.com/groups/930139603841819/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>211</td>
+                    <td>VIỆC LÀM NGÀNH NÔNG NGHIỆP</td>
+                    <td><a href="https://www.facebook.com/groups/1300723990497075/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>212</td>
+                    <td>VIỆC LÀM, TUYỂN DỤNG - NGHỀ NÔNG NGHIỆP (Phân Bón - Thuốc BVTV)</td>
+                    <td><a href="https://www.facebook.com/groups/191330807944341/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>213</td>
+                    <td>Việc làm ngành nông nghiệp [Nông lâm, thủy hải sản, thực phẩm, sinh học...]</td>
+                    <td><a href="https://www.facebook.com/groups/vieclamnganhnongnghiep/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>214</td>
+                    <td>Vườn hữu cơ 3M</td>
+                    <td><a href="https://www.facebook.com/groups/675518717939232/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>215</td>
+                    <td>VẬT TƯ NÔNG NGHIỆP</td>
+                    <td><a href="https://www.facebook.com/groups/hoinongnghiepnongthon/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>216</td>
+                    <td>VẬT TƯ NÔNG NGHIỆP VIỆT NAM®</td>
+                    <td><a href="https://www.facebook.com/groups/vtnnvietnam/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>217</td>
+                    <td>hội nông dân trồng rau sạch</td>
+                    <td><a href="https://www.facebook.com/groups/145048699343050/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>218</td>
+                    <td>hội nông dân trồng sầu riêng</td>
+                    <td><a href="https://www.facebook.com/groups/2059879710896523/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>219</td>
+                    <td>hội phân bón , và thuốc bảo vệ thực vật việt trung</td>
+                    <td><a href="https://www.facebook.com/groups/624874202066195/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>220</td>
+                    <td>kinh doanh thuoc BVTV</td>
+                    <td><a href="https://www.facebook.com/groups/204918392965235/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>221</td>
+                    <td>ĐẠI LÝ  PHÂN BÓN. VTNN & BVTV TOÀN QUỐC</td>
+                    <td><a href="https://www.facebook.com/groups/246957499372939/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>222</td>
+                    <td>ĐẠI LÝ PHÂN BÓN - THUỐC BVTV ( nơi giao lưu sản phẩm - chia sẽ kinh ngiệm)</td>
+                    <td><a href="https://www.facebook.com/groups/717506402148105/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>223</td>
+                    <td>ĐẠI LÝ VẬT TƯ NÔNG NGHIỆP</td>
+                    <td><a href="https://www.facebook.com/groups/dailyvattunongnghiep/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>224</td>
+                    <td>Đại Gia Đình Nhà Vừng - Ủ Rác Chill Chill</td>
+                    <td><a href="https://www.facebook.com/groups/daigiadinhnhavungurachillchill/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>225</td>
+                    <td>🍠HỘI NÔNG NGHIỆP  5 TỈNH  TÂY NGUYÊN🍠🍠</td>
+                    <td><a href="https://www.facebook.com/groups/551390832582500/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+                <tr>
+                    <td>226</td>
+                    <td>📙📒tài liệu dạy trẻ chậm nói, trẻ tự kỷ tại nhà</td>
+                    <td><a href="https://www.facebook.com/groups/1331661763840649/" target="_blank" class="btn-link">Truy cập</a></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div id="noResults" class="no-results" style="display: none;">
+            Không tìm thấy nhóm nào phù hợp
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const tableBody = document.getElementById('tableBody');
+        const noResults = document.getElementById('noResults');
+        const displayCount = document.getElementById('displayCount');
+        const totalCount = document.getElementById('totalCount');
+        const allRows = Array.from(tableBody.getElementsByTagName('tr'));
+        
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+            
+            allRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            displayCount.textContent = visibleCount;
+            
+            if (visibleCount === 0) {
+                tableBody.parentElement.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                tableBody.parentElement.style.display = 'table';
+                noResults.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
